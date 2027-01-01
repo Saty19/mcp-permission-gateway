@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="mcp-permission-gateway: A zero-trust permission gateway between AI agents and MCP tools">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17120a"/>
+      <stop offset="1" stop-color="#2b2114"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.0" r="0.7">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="340" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="340" rx="20" fill="url(#glow)"/>
+  <g transform="translate(612,26) scale(0.38)" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"><rect x="0" y="40" width="44" height="60" rx="10"/><rect x="96" y="40" width="44" height="60" rx="10"/><path d="M44 70 H60 M80 70 H96"/><rect x="58" y="52" width="24" height="36" rx="6" fill="#fbbf24" fill-opacity="0.25"/><path d="M64 52 V44 a6 6 0 0 1 12 0 V52"/></g>
+  <text x="640" y="168" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', sans-serif" font-size="60" font-weight="700" fill="#ffffff" letter-spacing="-1">mcp-permission-gateway</text>
+  <text x="640" y="222" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', sans-serif" font-size="25" fill="#c9d6e8">A zero-trust permission gateway between AI agents and MCP tools</text>
+  <g transform="translate(218.8,268)"><rect width="181.2" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.45"/><text x="90.6" y="24" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', sans-serif" font-size="16" fill="#e6edf3">Per-agent scopes</text></g>
+  <g transform="translate(414.0,268)"><rect width="144.4" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.45"/><text x="72.2" y="24" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', sans-serif" font-size="16" fill="#e6edf3">Tool pinning</text></g>
+  <g transform="translate(572.4,268)"><rect width="162.8" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.45"/><text x="81.4" y="24" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', sans-serif" font-size="16" fill="#e6edf3">Poisoning scan</text></g>
+  <g transform="translate(749.2,268)"><rect width="162.8" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.45"/><text x="81.4" y="24" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', sans-serif" font-size="16" fill="#e6edf3">Human approval</text></g>
+  <g transform="translate(926.0,268)"><rect width="135.2" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.45"/><text x="67.6" y="24" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', sans-serif" font-size="16" fill="#e6edf3">Audit trail</text></g>
+</svg>

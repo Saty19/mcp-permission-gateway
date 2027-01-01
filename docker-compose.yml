@@ -1,0 +1,13 @@
+# docker compose run --rm demo     -> mcp-gateway demo
+# docker compose up gateway        -> POST /mcp on http://127.0.0.1:8765 (sample config, demo keys)
+services:
+  demo:
+    build: .
+    command: ["mcp-gateway", "demo"]
+
+  gateway:
+    build: .
+    command: ["mcp-gateway", "serve", "--host", "0.0.0.0", "--port", "8765"]
+    ports:
+      # Bound to localhost on the host: the sample config uses demo keys and has no TLS.
+      - "127.0.0.1:8765:8765"
