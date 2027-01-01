@@ -1,4 +1,5 @@
 import io
+import json
 import shutil
 
 from mcp_gateway.cli import main
@@ -53,3 +54,27 @@ def test_key_commands(capsys, monkeypatch):
     monkeypatch.setattr("sys.stdin", io.StringIO("abc\n"))
     assert main(["hash-key"]) == 0
     assert capsys.readouterr().out.strip() == "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+
+
+def test_check_json_clean_lockfile(capsys):
+    assert main(["check", "--json", "--config", str(EXAMPLE_CONFIG)]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["ok"] is True
+    assert len(report["tools"]) == 5
+    assert all(t["status"] == "pinned" and t["findings"] == [] for t in report["tools"])
+
+
+def test_check_json_detects_drift(tmp_path, capsys):
+    work = tmp_path / "examples"
+    shutil.copytree(EXAMPLE_CONFIG.parent, work, ignore=shutil.ignore_patterns("output", "__pycache__"))
+    (work / "tools.lock.json").unlink()
+    assert main(["pin", "--config", str(work / "gateway.yaml")]) == 0
+    capsys.readouterr()
+    cfg = (work / "gateway.yaml").read_text().replace('"servers/billing_server.py"]', '"servers/billing_server.py"]\n    env: {BILLING_RUG_PULL: "1"}')
+    (work / "gateway.yaml").write_text(cfg)
+    assert main(["check", "--json", "--config", str(work / "gateway.yaml")]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["ok"] is False
+    changed = [t for t in report["tools"] if t["status"] != "pinned"]
+    assert [t["name"] for t in changed] == ["billing.get_invoice"]
+    assert changed[0]["status"] == "changed"

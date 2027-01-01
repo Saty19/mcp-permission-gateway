@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 from .config import build_gateway, load_config
@@ -35,15 +36,21 @@ def _cmd_check(args: argparse.Namespace) -> int:
     gateway = build_gateway(cfg)
     try:
         problems = 0
+        tools = []
         for name, status in sorted(gateway.refresh().items()):
             flag = gateway.findings.get(name)
-            line = f"{status.value:<8} {name}"
-            if flag:
-                line += "  scan: " + ", ".join(f.rule for f in flag)
             if status.value != "pinned" or flag:
                 problems += 1
-            print(line)
-        print("OK: all tools match the lockfile" if problems == 0 else f"FAIL: {problems} tool(s) need review")
+            tools.append({"name": name, "status": status.value, "findings": [f.rule for f in flag] if flag else []})
+        if args.json:
+            print(json.dumps({"ok": problems == 0, "tools": tools}, indent=2))
+        else:
+            for tool in tools:
+                line = f"{tool['status']:<8} {tool['name']}"
+                if tool["findings"]:
+                    line += "  scan: " + ", ".join(tool["findings"])
+                print(line)
+            print("OK: all tools match the lockfile" if problems == 0 else f"FAIL: {problems} tool(s) need review")
         return 0 if problems == 0 else 1
     finally:
         gateway.close()
@@ -73,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     for name, help_text in (("pin", "pin current tool manifests to the lockfile"), ("check", "compare upstream tools with the lockfile")):
         p = sub.add_parser(name, help=help_text)
         p.add_argument("--config", default="examples/gateway.yaml")
+        if name == "check":
+            p.add_argument("--json", action="store_true", help="print machine-readable JSON instead of text")
     s = sub.add_parser("serve", help="serve the gateway over HTTP")
     s.add_argument("--config", default="examples/gateway.yaml")
     s.add_argument("--host", default="127.0.0.1")
