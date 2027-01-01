@@ -28,3 +28,54 @@ pinned   crm.get_customer
 pinned   crm.update_customer_email
 OK: all tools match the lockfile
 ```
+
+## Approval retry flow
+
+A destructive tool call is held until a human operator approves it. Using the sample data above, the finance agent's first `billing.refund_payment` call looks like this:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "billing.refund_payment",
+    "arguments": { "invoice_id": "INV-2041", "amount": 1200 }
+  }
+}
+```
+
+The gateway holds the call and returns the approval ID in `error.data.approvalId`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32004,
+    "message": "Human approval required",
+    "data": {
+      "check": "approval",
+      "reason": "destructive tool needs human approval",
+      "approvalId": "apr-0001"
+    }
+  }
+}
+```
+
+Approvals are granted by a human operator, not by the agent, and each approval is single use and bound to the exact arguments it was granted for. Once `apr-0001` has been approved, the agent retries the same call with the approval ID in `params._meta.approvalId`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "billing.refund_payment",
+    "arguments": { "invoice_id": "INV-2041", "amount": 1200 },
+    "_meta": { "approvalId": "apr-0001" }
+  }
+}
+```
+
+Reusing the same approval ID after that does not work: the call is held again and the gateway issues a new approval ID.
