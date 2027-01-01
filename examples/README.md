@@ -29,7 +29,6 @@ pinned   crm.update_customer_email
 OK: all tools match the lockfile
 ```
 
-
 ## Approval retry flow
 
 A destructive tool call is held until a human operator approves it. Using the sample data above, the finance agent's first `billing.refund_payment` call looks like this:
