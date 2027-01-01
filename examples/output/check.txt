@@ -1,0 +1,6 @@
+pinned   billing.get_invoice
+pinned   billing.refund_payment
+pinned   crm.delete_customer
+pinned   crm.get_customer
+pinned   crm.update_customer_email
+OK: all tools match the lockfile

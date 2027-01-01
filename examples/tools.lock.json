@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "tools": {
+    "billing.get_invoice": "92e166b5ded3e17c0717242f02d7959fe0a9a6c1866834727d4d4553a30ea068",
+    "billing.refund_payment": "c5e02fae6c0e2ce9f6092abc27b40d4ebc872dd9b0a3ef707ef740341e0b8833",
+    "crm.delete_customer": "d88ec76a6572b4017bfadf8ef29f7a6ca6f3fe46a34d8dfe7279873a4a69cda3",
+    "crm.get_customer": "2937eea1ac569058e4f6f2d2d2eaa581dc4f372d9e0e5510308deda6fc08950f",
+    "crm.update_customer_email": "4ce90246c6262c42cf3916b9287ad03e5cf50ccb8cb4cd3dc28a7e586c6b9c69"
+  }
+}

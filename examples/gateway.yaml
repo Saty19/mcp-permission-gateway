@@ -1,0 +1,39 @@
+# Sample gateway config. Keys are stored as SHA-256 hashes only.
+# The matching demo keys (demo-only, not secrets) are in src/mcp_gateway/demo.py.
+# Create real keys with: mcp-gateway new-key
+upstreams:
+  - name: crm
+    command: ["{python}", "servers/crm_server.py"]
+  - name: billing
+    command: ["{python}", "servers/billing_server.py"]
+
+lockfile: tools.lock.json
+
+identities:
+  - agent_id: support-agent
+    key_hash: sha256:77f17f3513249848d2595b3114928416338b36f73f8c140b18c618e0e204b258
+    roles: [support]
+    rate_per_minute: 30
+  - agent_id: finance-agent
+    key_hash: sha256:2bd401cd00cfca9d6a9fa511d5c1ccc65f09720e49cf8da81478bb857a5454ac
+    roles: [finance]
+    rate_per_minute: 30
+  - agent_id: ops-agent
+    key_hash: sha256:d448002c34ff4e6f4b920c6e9721cc5e7cfa509c213c1be96ed5b9e4d46ceaa2
+    roles: [support]
+    rate_per_minute: 3
+
+policy:
+  approval_required_for: [destructive]   # read | write | destructive
+  reject_unknown_arguments: true
+  roles:
+    support:
+      allow: ["crm.get_*", "billing.get_invoice"]
+      deny: ["*.delete_*"]
+    finance:
+      allow: ["billing.*", "crm.get_customer"]
+      deny: ["*.delete_*"]
+  argument_rules:
+    billing.refund_payment:
+      amount: {max: 5000}
+  risk_overrides: {}

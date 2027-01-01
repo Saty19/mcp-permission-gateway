@@ -1,0 +1,23 @@
+mcp-permission-gateway demo (sample data, local stdio MCP servers)
+==================================================================
+[1] discover + pin upstream tools             5 tools pinned (billing: 2, crm: 3)
+[2] gateway listening                         POST /mcp on 127.0.0.1 (ephemeral port)
+[3] request with no API key                   401 Unauthorized
+[4] support-agent tools/list                  sees 2 of 5 tools: billing.get_invoice, crm.get_customer
+[5] support-agent crm.get_customer            ALLOW  {"customer_id": "C-1001", "name": "Asha Rao", "plan": "Business"}
+[6] support-agent billing.refund_payment      DENY   [scope] tool not permitted for this agent (default deny)
+[7] support-agent crm.get_customer +extra arg DENY   [schema] arguments: unexpected property 'debug'
+[8] finance-agent refund INR 1200             HOLD   [approval] destructive tool needs human approval -> apr-0001
+    human approves apr-0001                   approved (single use, bound to these arguments)
+    finance-agent retry with apr-0001         ALLOW  {"refund_id": "R-5001", "invoice_id": "INV-2041", "amount": 1200, "currency": "INR", "status": "processed"}
+    finance-agent reuses apr-0001             HOLD   [approval] destructive tool needs human approval -> apr-0002
+[9] finance-agent refund INR 75000            DENY   [arguments] amount=75000 exceeds max 5000
+[10] ops-agent burst of 4 (limit 3/min)       3 ALLOW, 1 DENY   [rate-limit] rate limit of 3 calls/minute exceeded
+[11] billing server update changes get_invoice (rug pull)
+    pin check                                 billing.get_invoice CHANGED
+    poisoning scan                            conceal-from-user, hidden-instruction-tag, sensitive-file
+    support-agent tools/list                  sees 1 of 5 tools: crm.get_customer
+    support-agent billing.get_invoice         DENY   [pinning] tool manifest changed since it was pinned; review and re-pin
+------------------------------------------------------------------
+tool calls: 5 allowed, 5 denied, 2 held for approval
+audit records: 15 (argument names only, no values)
