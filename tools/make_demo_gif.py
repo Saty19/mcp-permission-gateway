@@ -70,6 +70,8 @@ def main() -> int:
 
     frames, durations = [], []
     step = 1 if len(lines) < 30 else 2
+    # Poster frame first, so link previews and paused views show the full result.
+    frames.append(frame(len(lines))); durations.append(2500)
     frames.append(frame(1)); durations.append(900)
     for n in range(2, len(lines) + 1, step):
         frames.append(frame(n)); durations.append(420)
